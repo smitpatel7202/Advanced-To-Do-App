@@ -1,5 +1,9 @@
 # To-Do App
 
+🔗 Live Website: https://to-do-aapps.netlify.app
+📂 GitHub Repository: https://github.com/smitpatel7202
+
+
 Simple vanilla JS To-Do application with localStorage persistence.
 
 Features
@@ -36,6 +40,6 @@ Notes
 - Theme is stored under `todoApp:theme`.
 - To backup your todos click Export; to restore, use Import and select a previously exported JSON file.
 
+👨‍💻 Author
 
-
-
+Smit Patel GitHub: https://github.com/smitpatel7202 LinkedIn: https://www.linkedin.com/in/patelsmit09

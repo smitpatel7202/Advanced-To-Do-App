@@ -1,0 +1,320 @@
+/* Basic reset */
+:root{
+  /* Ember theme (light): warm, high-contrast, no blue/white combo */
+  --bg: radial-gradient(900px 420px at 10% 18%, rgba(255,138,76,0.06) 0%, transparent 18%), radial-gradient(900px 420px at 90% 82%, rgba(34,197,94,0.03) 0%, transparent 16%), #fff8f4;
+  --card: rgba(255,255,250,0.98);
+  --glass: rgba(255,250,246,0.92);
+  --text:#1a1a1a; /* clear dark text for light theme */
+  --muted:#5b656f;
+  --accent: #ff8a4c; /* warm ember accent */
+  --accent-2: #16a34a; /* green accent */
+  --accent-grad: linear-gradient(90deg,#ff8a4c,#f97316,#16a34a);
+  --danger:#ef4444;
+  --success:#16a34a;
+  --shadow: 0 10px 34px rgba(15,23,42,0.06);
+  --card-border: rgba(15,23,42,0.06);
+}
+
+[data-theme="dark"]{
+  /* Ember dark: rich charcoal with warm amber highlights */
+  --bg: radial-gradient(900px 420px at 10% 18%, rgba(255,138,76,0.04) 0%, transparent 14%), linear-gradient(180deg,#04050a 0%, #071018 100%);
+  --card: rgba(12,16,20,0.7);
+  --glass: rgba(255,255,255,0.02);
+  --text:#e8eef6;
+  --muted:#9aa6b2;
+  --accent:#ff8a4c;
+  --accent-2:#16a34a;
+  --accent-grad: linear-gradient(90deg,#ff8a4c,#f97316,#16a34a);
+  --danger:#ff6b6b;
+  --success:#34d399;
+  --shadow: 0 18px 60px rgba(2,6,23,0.7);
+  --card-border: rgba(255,255,255,0.04);
+}
+
+/* Dark-theme specific tweaks for badge/background contrast */
+[data-theme="dark"] .sidebar{background:var(--card)}
+[data-theme="dark"] .todo-item{background:var(--card)}
+[data-theme="dark"] .priority-high{background:linear-gradient(90deg, rgba(255,107,107,0.06), rgba(255,107,107,0.03));color:var(--text);border-color:rgba(255,107,107,0.06)}
+[data-theme="dark"] .priority-medium{background:linear-gradient(90deg, rgba(255,174,66,0.06), rgba(255,174,66,0.03));color:var(--text);border-color:rgba(255,174,66,0.06)}
+[data-theme="dark"] .priority-low{background:linear-gradient(90deg, rgba(52,211,153,0.06), rgba(52,211,153,0.03));color:var(--text);border-color:rgba(52,211,153,0.06)}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:28px;
+}
+.shell{display:flex;gap:28px;max-width:1140px;margin:0 auto}
+.sidebar{width:260px;background:var(--card);backdrop-filter: blur(6px);border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--card-border);color:var(--text)}
+.brand h2{margin:0}
+.menu{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.menu-btn{background:transparent;border:0;padding:10px;border-radius:8px;text-align:left;cursor:pointer}
+.menu-btn.active{background:linear-gradient(90deg, rgba(255,138,76,0.08), rgba(22,163,74,0.04));color:var(--accent);box-shadow:0 6px 18px rgba(255,138,76,0.06);border-left:3px solid var(--accent)}
+.menu-btn, .menu-btn *{color:var(--text)}
+.sidebar-actions{display:flex;gap:8px;flex-direction:column;margin-top:12px}
+.sidebar-footer{margin-top:12px;color:var(--muted);font-size:0.9rem}
+
+.app{flex:1;display:flex;flex-direction:column;gap:14px}
+.app-header{align-items:center;display:flex;justify-content:space-between}
+.app-header h1{margin:0;font-size:1.35rem}
+.app-header{display:flex;align-items:center;justify-content:space-between}
+.app-header .left{display:flex;gap:12px;align-items:center}
+.header-controls{display:flex;gap:8px}
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.app-header h1{margin:0;font-size:1.6rem}
+.controls{display:flex;align-items:center;gap:8px}
+
+/* Input area */
+.composer{display:flex;flex-direction:column;gap:12px}
+.todo-form{display:flex;gap:8px;align-items:center}
+.todo-input{flex:1;padding:14px 16px;border-radius:14px;border:1px solid var(--card-border);background:var(--glass);color:var(--text);box-shadow:var(--shadow)}
+.due-input{width:170px;padding:10px;border-radius:10px;border:1px solid var(--card-border);background:transparent;color:var(--text)}
+.priority-select{width:120px;padding:10px;border-radius:10px;border:1px solid var(--card-border);background:transparent;color:var(--text)}
+.priority-select select, select{color:var(--text);background:transparent}
+.priority-select option, select option{color:var(--text);background:var(--card)}
+.btn{background:var(--accent-grad);color:white;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.08);background-size:200% 100%}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.02)}
+.btn.small{margin-top:2px;padding:6px 8px;font-size:0.9rem}
+
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.search{flex:1;padding:10px;border-radius:12px;border:1px solid var(--card-border);background:var(--glass);color:var(--text)}
+.filters{display:flex;gap:6px}
+.filter-btn{background:transparent;border:1px solid transparent;padding:6px 10px;border-radius:6px;cursor:pointer;color:var(--text)}
+.filter-btn.active{background:linear-gradient(90deg, rgba(255,138,76,0.06), rgba(22,163,74,0.04));box-shadow:0 8px 24px rgba(255,138,76,0.06);border-color:transparent;color:var(--text)}
+
+/* List */
+.list-area{background:transparent}
+.todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.todo-item{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"left main right";gap:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--card-border);transform-origin:left top;box-shadow:var(--shadow);align-items:center}
+.todo-item.completed{opacity:0.8;filter:grayscale(0.06)}
+.todo-item .drag-handle{cursor:grab;padding:8px;border-radius:8px;color:var(--muted);grid-area:left}
+
+/* new wrappers created in JS */
+.item-left{display:flex;gap:8px;align-items:center;grid-area:left}
+.item-main{grid-area:main}
+.item-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end;grid-area:right}
+.item-right .actions{display:flex;gap:8px}
+.item-right .priority-badge{margin-bottom:2px}
+
+/* selection toggle */
+.select-toggle{width:30px;height:30px;border-radius:8px;border:1px solid var(--card-border);background:transparent;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;margin-right:8px;transition:background .12s,color .12s}
+.select-toggle[aria-pressed="true"]{background:var(--accent);color:white;border-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+.select-toggle:focus{outline:3px solid rgba(127,255,212,0.06);}
+.todo-item .text{min-width:0;overflow:visible;grid-area:main}
+.todo-item .title{display:block;font-weight:600;white-space:normal;overflow:visible}
+.todo-item .meta{font-size:0.85rem;color:var(--muted);margin-top:6px}
+.todo-item .actions{display:flex;gap:8px;flex-direction:column;align-items:flex-end;grid-area:right}
+
+.todo-item .drag-handle, .todo-item input[type="checkbox"], .select-toggle{grid-area:left;justify-self:start;flex-shrink:0}
+.todo-item .actions button{white-space:normal}
+
+.priority-badge{padding:6px 10px;border-radius:999px;font-size:0.78rem;font-weight:600;background:linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));border:1px solid var(--card-border);color:var(--text)}
+.priority-badge{grid-area:right;justify-self:end}
+.priority-high{background:linear-gradient(90deg,#fff1f2,#ffe4e6);color:var(--text)}
+.priority-medium{background:linear-gradient(90deg,#fff7ed,#ffedd5);color:var(--text)}
+.priority-low{background:linear-gradient(90deg,#ecfdf5,#dcfce7);color:var(--text)}
+.icon-btn{background:transparent;border:1px solid transparent;padding:6px;border-radius:6px;cursor:pointer}
+.icon-btn.warn{color:var(--danger)}
+
+/* SVG sizing inside icon buttons to keep them compact */
+.icon-btn svg{width:16px;height:16px;display:block;fill:currentColor}
+.icon-btn:hover{background:rgba(0,0,0,0.03)}
+.icon-btn.warn svg{fill:currentColor}
+
+.overdue{color:var(--danger);font-weight:800}
+.tag{display:inline-block;background:linear-gradient(90deg, rgba(255,138,76,0.06), rgba(22,163,74,0.04));padding:6px 10px;border-radius:999px;margin-right:8px;font-size:0.8rem;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+
+/* Theme toggle */
+.theme-toggle{display:inline-block}
+.theme-toggle input{display:none}
+.toggle-track{display:inline-block;width:48px;height:26px;background:var(--glass);border-radius:999px;position:relative;border:1px solid var(--card-border)}
+.toggle-track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:50%;transition:transform 180ms;box-shadow:0 6px 14px rgba(0,0,0,0.12)}
+.theme-toggle input:checked + .toggle-track{background:linear-gradient(90deg, rgba(255,138,76,0.06), rgba(22,163,74,0.04));}
+.theme-toggle input:checked + .toggle-track::after{transform:translateX(22px)}
+
+.theme-label{margin-left:8px;color:var(--muted);font-weight:600}
+
+/* Mobile actions dropdown (only visible on small screens) */
+.mobile-actions{position:relative;display:none}
+.mobile-actions .icon-btn{font-size:20px;padding:6px 8px}
+.mobile-actions-dropdown{position:absolute;right:0;top:36px;background:var(--card);border:1px solid var(--card-border);box-shadow:var(--shadow);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:140px;z-index:80}
+.mobile-actions-dropdown[aria-hidden="true"]{display:none}
+.mobile-actions-dropdown .import-label{width:100%;justify-content:center}
+
+/* Controls (sort + bulk actions) - base styles */
+.app-header .right{display:flex;gap:12px;align-items:center}
+#sortSelect{padding:8px 10px;border-radius:8px;border:1px solid var(--card-border);background:var(--card);color:var(--text);min-width:160px}
+.bulk-actions{display:flex;gap:8px;align-items:center}
+.bulk-actions input[type="checkbox"]{width:18px;height:18px;margin-right:8px;accent-color:var(--accent)}
+.bulk-actions .btn{padding:8px 10px}
+#deleteSelected,#clearCompleted{min-width:120px}
+
+/* Small screens: stack controls vertically and make buttons full-width for touch */
+@media (max-width:520px){
+  .app-header .right{flex-direction:column;align-items:stretch;gap:8px}
+  #sortSelect{width:100%}
+  .bulk-actions{justify-content:space-between;width:100%;gap:10px}
+  .bulk-actions input[type="checkbox"]{margin:0;align-self:center}
+  #deleteSelected{flex:1;min-width:0}
+  /* footer clear completed also full width on phones */
+  .footer-right{display:flex;justify-content:flex-end}
+  #clearCompleted{width:100%;box-sizing:border-box}
+}
+
+/* Medium screens: keep controls inline but allow smaller sort width */
+@media (max-width:920px){
+  #sortSelect{min-width:140px;width:180px;font-size:0.95rem}
+  .app-header .right{align-items:center}
+}
+
+/* Very small phones: make the sort select compact so its dropdown is smaller */
+@media (max-width:420px){
+  #sortSelect{min-width:0;width:140px;max-width:48%;font-size:0.92rem;padding:6px 8px}
+}
+
+/* Ultra-narrow: tiny dropdown for very small devices */
+@media (max-width:360px){
+  #sortSelect{width:120px;max-width:46%;font-size:0.88rem;padding:5px 7px}
+}
+
+/* Desktop: slightly wider sort select */
+@media (min-width:921px){
+  #sortSelect{min-width:200px;width:auto;font-size:1rem}
+}
+
+/* overlay for mobile UI states */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.32);z-index:70;display:none;opacity:0;transition:opacity .18s}
+.overlay[aria-hidden="false"]{display:block;opacity:1}
+
+/* Professional responsive tweaks */
+html{font-size:16px}
+@media (min-width:1200px){html{font-size:17px}}
+@media (min-width:1440px){html{font-size:18px}}
+
+/* Sidebar slide-in for small screens */
+.sidebar{transition:transform .28s ease, opacity .18s ease}
+.sidebar-toggle{display:none}
+body.sidebar-open .sidebar{transform:translateX(0);position:fixed;left:12px;top:12px;bottom:12px;z-index:80;max-width:340px;width:86%;border-radius:12px}
+body.sidebar-open .overlay{display:block;opacity:1}
+
+/* Hide sidebar by default on narrow screens and enable toggle */
+@media (max-width:920px){
+  .sidebar{transform:translateX(-120%);position:relative;left:0;top:0;bottom:auto;width:100%;border-radius:12px}
+  .sidebar-toggle{display:inline-flex}
+  .header-controls{align-items:center}
+  /* place mobile actions and toggle visually together */
+  .header-controls .mobile-actions{order:3}
+}
+
+/* make touch targets larger and inputs full width on small screens */
+@media (max-width:520px){
+  .sidebar{width:88%;max-width:320px;padding:16px}
+  .sidebar-toggle{font-size:20px;padding:8px}
+  .btn{padding:12px 14px}
+  .btn.small{padding:10px 12px}
+  .todo-input{padding:14px}
+  .search{padding:12px}
+  .todo-item{gap:10px}
+  .priority-badge{padding:6px 8px;font-size:0.75rem}
+  .todo-item .title{font-size:1rem}
+  .modal-panel{width:94%;max-width:640px}
+}
+
+/* keep modal responsive and full width on tiny viewports */
+@media (max-width:380px){
+  .modal-panel{width:96%}
+}
+
+
+/* Small screens & responsiveness improvements */
+@media (max-width:920px){
+  /* Switch to column layout so main content fills the width on tablets/smaller laptops */
+  .shell{padding:12px;flex-direction:column;gap:12px;max-width:100%}
+  .sidebar{display:none}
+
+  /* Header can stay horizontal but make right group flow */
+  .app-header{align-items:center}
+  .app-header .right{display:flex;gap:8px;align-items:center}
+
+  /* Allow composer to wrap if space is tight */
+  .todo-form{flex-wrap:wrap}
+  .todo-input{min-width:0}
+}
+
+@media (max-width:520px){
+  /* Phone layout: stack header, composer and meta controls vertically */
+  .shell{padding:10px}
+  .app-header{flex-direction:column;align-items:stretch;gap:8px}
+  .app-header .left{display:flex;justify-content:space-between;align-items:center}
+  .app-header .right{display:flex;justify-content:space-between;align-items:center}
+
+  /* Composer becomes vertical for touch targets */
+  .todo-form{flex-direction:column;align-items:stretch;gap:8px}
+  .todo-input{width:100%}
+  /* Show due date and priority on small screens but stack them for readability */
+  .due-input{display:block;width:100%;box-sizing:border-box}
+  .priority-select{display:block;width:100%;box-sizing:border-box}
+  #addBtn{width:100%}
+
+  /* Meta row stacks */
+  .meta-row{flex-direction:column;align-items:stretch}
+  .filters{justify-content:flex-start;flex-wrap:wrap}
+
+  /* Slightly tighter list spacing and larger touch buttons */
+  .todo-list{gap:10px}
+  .todo-item{padding:12px}
+  .todo-item .actions{gap:6px}
+  .btn.small{padding:10px 12px;font-size:1rem}
+
+  /* Ensure sidebar remains hidden on phones */
+  .sidebar{display:none}
+
+  /* show mobile actions toggle in header */
+  .mobile-actions{display:block}
+}
+
+/* Ultra-narrow screens (foldables, very small phones) - stack controls so titles can wrap */
+@media (max-width:420px){
+  .todo-item{grid-template-columns:auto 1fr;grid-template-areas:"left main" "left right";align-items:flex-start;padding:10px}
+  /* allow title to wrap and be fully visible */
+  .todo-item .title{white-space:normal;overflow:visible;text-overflow:unset}
+  .todo-item .text{grid-area:main;overflow:visible}
+  /* place badge and actions on a separate row to the right area */
+  .priority-badge{grid-area:right;justify-self:end;margin-top:8px}
+  .todo-item .actions{grid-area:right;width:100%;justify-self:end;margin-top:8px;gap:10px;flex-direction:row}
+  /* shrink left controls slightly but keep them on the first line */
+  .todo-item .drag-handle{margin-right:6px}
+  .select-toggle{margin-right:6px}
+  input[type="checkbox"]{margin-right:6px}
+}
+
+/* Focus states */
+button:focus,input:focus{outline:3px solid rgba(127,255,212,0.06);outline-offset:3px}
+
+::placeholder{color:var(--muted)}
+
+/* Empty state */
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:60}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{background:var(--card);padding:18px;border-radius:12px;width:420px;box-shadow:0 14px 40px rgba(2,6,23,0.2)}
+.modal-panel h3{margin-top:0}
+.modal-panel form{display:flex;flex-direction:column;gap:8px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+/* small touches */
+.btn{transition:transform 120ms, box-shadow 120ms}
+.btn:active{transform:translateY(1px)}
+.todo-item.dragging{opacity:0.6;transform:scale(0.99)}

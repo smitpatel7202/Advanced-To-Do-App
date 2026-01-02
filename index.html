@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>To-Do App — Advanced</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div class="shell">
+			<aside class="sidebar">
+				<div class="brand">
+					<h2>Tasks</h2>
+				</div>
+				<nav class="menu">
+					<button class="menu-btn active" data-filter="all">All</button>
+					<button class="menu-btn" data-filter="today">Due Today</button>
+					<button class="menu-btn" data-filter="overdue">Overdue</button>
+					<button class="menu-btn" data-filter="starred">Starred</button>
+				</nav>
+
+				<div class="sidebar-actions">
+					<button id="exportBtn" class="btn small">Export</button>
+					<label class="import-label btn small">
+						Import
+						<input id="importInput" type="file" accept="application/json" hidden />
+					</label>
+					<button id="clearAllBtn" class="btn small warn">Clear All</button>
+				</div>
+				<div class="sidebar-footer">Tip: Press <kbd>n</kbd> to add a new task, <kbd>/</kbd> to search</div>
+			</aside>
+
+			<main class="app">
+				<header class="app-header">
+					<div class="left">
+						<h1>Advanced To‑Do</h1>
+						<div class="header-controls">
+							<label class="theme-toggle" title="Toggle theme">
+								<input id="themeToggle" type="checkbox" aria-label="Toggle dark mode" />
+								<span class="toggle-track"></span>
+							</label>
+							<span id="themeLabel" class="theme-label" aria-live="polite">Light</span>
+
+							<!-- Sidebar toggle for mobile -->
+							<button id="sidebarToggle" class="icon-btn sidebar-toggle" aria-label="Open sidebar" aria-expanded="false">☰</button>
+
+							<!-- Mobile actions: export/import/clear (visible on small screens) -->
+							<div class="mobile-actions">
+								<button id="mobileActionsToggle" class="icon-btn" aria-expanded="false" aria-label="More actions">⋯</button>
+								<div id="mobileActionsDropdown" class="mobile-actions-dropdown" aria-hidden="true">
+									<button id="exportBtnMobile" class="btn small">Export</button>
+									<label class="import-label small btn">
+										Import
+										<input id="importInputMobile" type="file" accept="application/json" hidden />
+									</label>
+									<button id="clearAllBtnMobile" class="btn small warn">Clear All</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="right">
+						<select id="sortSelect" aria-label="Sort todos">
+							<option value="created">Sort: Created</option>
+							<option value="due">Sort: Due date</option>
+							<option value="priority">Sort: Priority</option>
+						</select>
+						<div class="bulk-actions">
+							<input id="selectAll" type="checkbox" aria-label="Select all visible todos" />
+							<button id="deleteSelected" class="btn small warn">Delete Selected</button>
+						</div>
+					</div>
+				</header>
+
+				<section class="composer">
+					<form id="todoForm" class="todo-form" autocomplete="off">
+						<input id="todoInput" class="todo-input" type="text" placeholder="Add a task, use @tag and #priority (high|med|low)" aria-label="New todo" />
+						<input id="dueDate" class="due-input" type="date" aria-label="Due date" />
+						<select id="priority" class="priority-select" aria-label="Priority">
+							<option value="medium">Medium</option>
+							<option value="high">High</option>
+							<option value="low">Low</option>
+						</select>
+						<button id="addBtn" class="btn" type="submit">Add</button>
+					</form>
+
+					<div class="meta-row">
+						<input id="searchInput" class="search" type="search" placeholder="Search todos, tags or priority..." aria-label="Search todos" />
+						<div class="filters" role="tablist" aria-label="Quick filters">
+							<button class="filter-btn active" data-filter="all">All</button>
+							<button class="filter-btn" data-filter="pending">Pending</button>
+							<button class="filter-btn" data-filter="completed">Completed</button>
+						</div>
+					</div>
+				</section>
+
+				<section class="list-area">
+					<ul id="todoList" class="todo-list" aria-live="polite"></ul>
+				</section>
+
+				<footer class="app-footer">
+					<div class="footer-left">
+						<span id="itemsLeft">0</span> items
+					</div>
+					<div class="footer-right">
+						<button id="clearCompleted" class="btn small">Clear completed</button>
+					</div>
+				</footer>
+			</main>
+		</div>
+
+		<!-- overlay used when mobile sidebar or dropdowns are open -->
+		<div id="overlay" class="overlay" aria-hidden="true"></div>
+
+		<!-- Edit Modal -->
+		<div id="editModal" class="modal" aria-hidden="true">
+			<div class="modal-panel" role="dialog" aria-modal="true">
+				<h3>Edit task</h3>
+				<form id="editForm">
+					<input id="editText" type="text" />
+					<input id="editDue" type="date" />
+					<select id="editPriority">
+						<option value="medium">Medium</option>
+						<option value="high">High</option>
+						<option value="low">Low</option>
+					</select>
+					<input id="editTags" type="text" placeholder="comma separated tags" />
+					<div class="modal-actions">
+						<button type="submit" class="btn">Save</button>
+						<button type="button" id="cancelEdit" class="btn small">Cancel</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script type="module" src="script.js"></script>
+	</body>
+</html>
